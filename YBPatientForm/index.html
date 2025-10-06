@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Appointment Form</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.min.css" />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+
+    .header {
+      background-color: #007bff;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px 6px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .header button {
+      background: white;
+      color: #007bff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    h2 {
+      text-align: center;
+      color: #007bff;
+      margin: 25px 0;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px 20px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .btn-save {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      float: right;
+      margin-top: 10px;
+    }
+
+    .success-message {
+      margin-top: 20px;
+      padding: 10px;
+      background-color: #d4edda;
+      border: 1px solid #c3e6cb;
+      color: #155724;
+      border-radius: 5px;
+      text-align: center;
+      display: none;
+      font-weight: bold;
+    }
+
+    .collected-data {
+      margin-top: 25px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      display: none;
+    }
+
+    .collected-data h3 {
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    .collected-data p {
+      margin: 6px 0;
+      font-size: 15px;
+    }
+
+    .collected-data b {
+      text-transform: capitalize;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h3>Select Patient</h3>
+      <button type="button" id="newPatient">+ New Patient</button>
+    </div>
+
+    <!-- ✅ Added Patient Dropdown Here -->
+    <div style="margin-top: 15px;">
+      <label><b>Select Patient</b></label>
+      <select id="selectPatient">
+        <option value="">-- Select Patient --</option>
+        <option value="Patient A">Patient A</option>
+        <option value="Patient B">Patient B</option>
+        <option value="Patient C">Patient C</option>
+        <option value="Patient D">Patient D</option>
+      </select>
+    </div>
+    <!-- End of Added Section -->
+
+    <h2>Patient Appointment Form</h2>
+
+    <form id="appointmentForm">
+      <div>
+        <label>Date</label>
+        <input type="date" id="date" required>
+      </div>
+
+      <div>
+        <label>Time Range</label>
+        <select id="timeRange" required>
+          <option value="">-- Select Time Range --</option>
+          <option>09:00 AM - 10:00 AM</option>
+          <option>10:00 AM - 11:00 AM</option>
+          <option>11:00 AM - 12:00 PM</option>
+          <option>12:00 PM - 01:00 PM</option>
+          <option>02:00 PM - 03:00 PM</option>
+          <option>03:00 PM - 04:00 PM</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Patient Name *</label>
+        <input type="text" id="patientName" required>
+      </div>
+
+      <div>
+        <label>Gender</label>
+        <select id="gender" required>
+          <option value="">--Select--</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Email</label>
+        <input type="email" id="email" required>
+      </div>
+
+      <div>
+        <label>Phone *</label>
+        <input type="tel" id="phone" required>
+      </div>
+
+      <div>
+        <label>Doctor *</label>
+        <select id="doctor" required>
+          <option value="">--Select--</option>
+          <option>Dr. George William</option>
+          <option>Dr. Helen Jones</option>
+          <option>Dr. Kofi Owusu Boahene</option>
+          <option>Dr. Akwasi Owusu</option>
+          <option>Dr. Samuel Mensah</option>
+          <option>Dr. Kofi Boahene</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Appointment Priority</label>
+        <select id="priority" required>
+          <option value="">--Select--</option>
+          <option>High</option>
+          <option>Medium</option>
+          <option>Low</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Live Consultant (On Video Conference)</label>
+        <select id="consultant" required>
+          <option value="">--Select--</option>
+          <option>Available</option>
+          <option>Not Available</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Status</label>
+        <select id="status" required>
+          <option value="">--Select--</option>
+          <option>Confirmed</option>
+          <option>Pending</option>
+          <option>Cancelled</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Nurse</label>
+        <input type="text" id="nurse" required>
+      </div>
+
+      <div>
+        <label>Case ID</label>
+        <input type="text" id="caseId" placeholder="CAS followed by 13 digits" pattern="^CAS\d{13}$" required>
+      </div>
+
+      <div>
+        <label>Encounter ID</label>
+        <input type="text" id="encounterId" placeholder="ENC followed by 13 digits" pattern="^ENC\d{13}$" required>
+      </div>
+
+      <div>
+        <label>Payment Mode</label>
+        <select id="paymentMode" required>
+          <option value="">--Select--</option>
+          <option>Cash</option>
+          <option>Card</option>
+          <option>UPI</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Payment Status</label>
+        <select id="paymentStatus" required>
+          <option value="">--Select--</option>
+          <option>Paid</option>
+          <option>Unpaid</option>
+          <option>Pending</option>
+        </select>
+      </div>
+
+      <div>
+        <button type="submit" class="btn-save">Save</button>
+      </div>
+    </form>
+
+    <div class="success-message" id="successMsg">✅ Patient added successfully!</div>
+
+    <div id="collectedData" class="collected-data"></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
+
+  <script>
+    const phoneInputField = document.querySelector("#phone");
+    const iti = window.intlTelInput(phoneInputField, {
+      initialCountry: "in",
+      preferredCountries: ["in", "us", "gb"],
+      utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js",
+    });
+
+    const form = document.getElementById("appointmentForm");
+    const collectedDiv = document.getElementById("collectedData");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const fields = form.querySelectorAll("input, select");
+      for (let field of fields) {
+        if (!field.value.trim()) {
+          alert("Please fill all fields before saving.");
+          field.focus();
+          return;
+        }
+      }
+
+      const caseId = document.getElementById("caseId").value.trim();
+      const encounterId = document.getElementById("encounterId").value.trim();
+
+      if (!/^CAS\d{13}$/.test(caseId)) {
+        alert("Case ID must start with CAS followed by 13 digits.");
+        return;
+      }
+      if (!/^ENC\d{13}$/.test(encounterId)) {
+        alert("Encounter ID must start with ENC followed by 13 digits.");
+        return;
+      }
+
+      const number = phoneInputField.value.trim();
+      const countryData = iti.getSelectedCountryData();
+      if (countryData.iso2 === "in" && number.replace(/\D/g, "").length !== 10) {
+        alert("Indian phone numbers must have exactly 10 digits.");
+        return;
+      }
+      if (!iti.isValidNumber()) {
+        alert("Please enter a valid phone number.");
+        return;
+      }
+
+      collectedDiv.innerHTML = `
+        <h3><b>Collected Data</b></h3>
+        <p><b>Selected Patient:</b> ${document.getElementById("selectPatient").value}</p>
+        <p><b>date:</b> ${document.getElementById("date").value}</p>
+        <p><b>time Range:</b> ${document.getElementById("timeRange").value}</p>
+        <p><b>patient Name:</b> ${document.getElementById("patientName").value}</p>
+        <p><b>gender:</b> ${document.getElementById("gender").value}</p>
+        <p><b>email:</b> ${document.getElementById("email").value}</p>
+        <p><b>phone:</b> ${number}</p>
+        <p><b>doctor:</b> ${document.getElementById("doctor").value}</p>
+        <p><b>priority:</b> ${document.getElementById("priority").value}</p>
+        <p><b>consultant:</b> ${document.getElementById("consultant").value}</p>
+        <p><b>status:</b> ${document.getElementById("status").value}</p>
+        <p><b>nurse:</b> ${document.getElementById("nurse").value}</p>
+        <p><b>case Id:</b> ${caseId}</p>
+        <p><b>encounter Id:</b> ${encounterId}</p>
+        <p><b>payment Mode:</b> ${document.getElementById("paymentMode").value}</p>
+        <p><b>payment Status:</b> ${document.getElementById("paymentStatus").value}</p>
+      `;
+
+      document.getElementById("successMsg").style.display = "block";
+      collectedDiv.style.display = "block";
+
+      form.reset();
+      iti.setNumber("");
+    });
+
+    document.getElementById("newPatient").addEventListener("click", () => {
+      form.reset();
+      iti.setNumber("");
+      document.getElementById("successMsg").style.display = "none";
+      document.getElementById("collectedData").style.display = "none";
+      const timestamp = Date.now().toString().padEnd(13, "0").slice(0, 13);
+      document.getElementById("caseId").value = "CAS" + timestamp;
+      document.getElementById("encounterId").value = "ENC" + timestamp;
+    });
+
+    window.onload = () => {
+      const timestamp = Date.now().toString().padEnd(13, "0").slice(0, 13);
+      document.getElementById("caseId").value = "CAS" + timestamp;
+      document.getElementById("encounterId").value = "ENC" + timestamp;
+    };
+  </script>
+</body>
+</html>
